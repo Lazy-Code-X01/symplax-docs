@@ -1,0 +1,62 @@
+---
+title: "Background apps"
+description: "Run a bot, a queue consumer or any app with no website: no port, no domain, and checked by staying up."
+---
+
+A background app is an app that serves no website: a Discord or Telegram bot, a queue consumer, a scheduler, or a script that runs all the time. It has no port and no domain, and Symplax checks it by watching that it keeps running, not by visiting a URL.
+
+## Background app, worker or cron job
+
+| | Background app | [Worker](/apps/workers) | [Cron job](/apps/cron-jobs) |
+| --- | --- | --- | --- |
+| What it is | An app of its own | A process beside a web app | A command on a schedule |
+| Code | Its own repository or image | The web app's code | The app's code |
+| Runs | All the time | All the time | On a schedule, then exits |
+| Good for | Bots, standalone consumers | Laravel queues, Sidekiq, Celery | Cleanups, reports, syncs |
+
+If the process belongs to a web app you already deploy, a worker is simpler: it shares that app's code and variables and moves with every deploy.
+
+## Deploy one
+
+<Steps>
+  <Step title="Start a new app">
+    Go to **Apps** and click **New App**. Pick your repository or enter a Docker image, as for any app.
+  </Step>
+  <Step title="Switch on Runs in the background">
+    Under **Name and server**, switch on **Runs in the background**. The domain field goes away, and so does the port for an image.
+  </Step>
+  <Step title="Add its variables">
+    A bot usually needs its token, such as `DISCORD_TOKEN`. Add it under **Environment**.
+  </Step>
+  <Step title="Deploy">
+    Click **Start Deployment**. Symplax builds it, starts it and watches it for about 20 seconds.
+  </Step>
+</Steps>
+
+Your app's start command must keep running. A Node bot started with `node bot.js`, or a Python consumer started with `python worker.py`, is right. A script that finishes its work and exits is a [cron job](/apps/cron-jobs), not a background app.
+
+## How a deploy works
+
+1. The new version is built, and your [release command](/apps/release-commands) runs first, if you set one.
+2. The running version is stopped.
+3. The new version starts.
+4. Symplax watches it for about 20 seconds. If it keeps running, the deploy succeeds.
+
+The old version is stopped before the new one starts, unlike a web app, where both run until the new one answers. Two copies of a bot would answer every message twice, and two consumers could take the same job. For those few seconds nothing is running, which a background app has no visitors to notice.
+
+## When a deploy fails
+
+If the new version crashes or exits during those 20 seconds, Symplax removes it and starts the previous version again, so your bot keeps running. The deploy page shows the app's last lines and what went wrong.
+
+- **The app stopped soon after starting.** It exited with an error. The most common cause is a missing variable, such as a bot token.
+- **The app finished and exited.** It ran without an error and stopped. A background app has to keep running; if yours is a job that finishes, make it a cron job.
+
+On a first deploy there is no previous version, so nothing is left running.
+
+## Good to know
+
+- A background app gets no domain, and Symplax does not create a symplax.app address for it.
+- [Uptime monitoring](/apps/uptime-monitoring) does not check it, since there is no URL to visit.
+- Logs, variables, [rollbacks](/apps/rollbacks), workers and cron jobs work as for any app.
+- Whether an app runs in the background is chosen when you create it. To change it, create a new app.
+- If a server cannot run background apps yet, Symplax tells you when you deploy. Pick another server, or contact support.
