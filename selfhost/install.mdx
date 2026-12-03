@@ -1,0 +1,87 @@
+---
+title: "Install Symplax"
+description: "Install Symplax on a fresh server with one command, then create your admin account."
+icon: "download"
+---
+
+## Before you start
+
+You need a fresh server with:
+
+- Ubuntu 22.04 or newer, or Debian 12 or newer.
+- An x86_64 or arm64 processor.
+- 2 GB of memory. Symplax uses about 350 MB, and building an app on the server peaks around 1 GB
+  more. 4 GB is comfortable.
+- 15 GB of free disk. Apps, their images and backups all live on it.
+- A public IPv4 address.
+- Ports 80 and 443 free. If your provider has its own firewall, allow both there.
+
+<Warning>
+  Use a server you can start over on. The installer takes over ports 80 and 443 and installs
+  Docker and nginx. It stops with a message if another program already uses those ports.
+</Warning>
+
+## Install
+
+Connect to the server as root, or use `sudo`, and run:
+
+```bash
+curl -fsSL https://symplax.com/install.sh | sudo bash
+```
+
+It takes a few minutes. It:
+
+1. Checks the server's system, memory, disk and ports.
+2. Adds swap if the server has less than 3.5 GB of memory and no swap, so a build cannot run it out of memory.
+3. Installs Docker, nginx and certbot.
+4. Makes every secret and saves them in `/opt/symplax/.env`.
+5. Starts Symplax, and gives the dashboard an HTTPS address.
+
+When it finishes it prints the dashboard address.
+
+## Create your admin account
+
+Open the address the installer printed. The first account made on a new install is the admin. The
+server then connects itself as your first server, so you can deploy an app to it right away.
+
+After that, sign-up is closed. Other people join by [invitation](/selfhost/configure#teammates).
+
+## The dashboard's address
+
+By default the dashboard lives at a free address built from your server's IP, for example
+`symplax.203-0-113-7.sslip.io`. It has a real HTTPS certificate.
+
+To use your own domain, point an `A` record for it at the server first, then install with
+`SYMPLAX_DOMAIN`:
+
+```bash
+curl -fsSL https://symplax.com/install.sh | SYMPLAX_DOMAIN=symplax.example.com sudo -E bash
+```
+
+If the record does not point at the server yet, the certificate cannot be issued.
+
+## Options
+
+Set these in front of `sudo -E bash`, as in the example above.
+
+| Variable | What it does |
+| --- | --- |
+| `SYMPLAX_DOMAIN` | The dashboard's address. Default: `symplax.<ip>.sslip.io` |
+| `SYMPLAX_EMAIL` | Your email, for Let's Encrypt expiry notices |
+| `SYMPLAX_VERSION` | The version to install. Default: the newest |
+| `SYMPLAX_DIR` | Where Symplax lives. Default: `/opt/symplax` |
+| `SYMPLAX_TELEMETRY=off` | Install with [anonymous usage counts](/selfhost/configure#usage-data) off |
+
+## Keep `/opt/symplax/.env` safe
+
+It holds the keys that open every password and variable Symplax stores. Do not share it, and
+do not lose it. Symplax's own backup saves a copy inside an encrypted file, so
+[turn that on](/selfhost/backup-and-restore) once you are signed in.
+
+## If the installer stops
+
+It prints what went wrong and where the log is: `/var/log/symplax-install.log`.
+
+- **No certificate yet.** Port 80 is probably closed in a firewall. The dashboard works over
+  `http` meanwhile. Open the port, then run the installer again.
+- **Anything else.** Running the installer again is always safe. It keeps your secrets and data.

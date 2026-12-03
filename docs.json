@@ -93,6 +93,21 @@
         ]
       },
       {
+        "tab": "Self-hosting",
+        "groups": [
+          {
+            "group": "Self-hosting",
+            "pages": [
+              "selfhost/overview",
+              "selfhost/install",
+              "selfhost/configure",
+              "selfhost/updates",
+              "selfhost/backup-and-restore"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "CLI and API",
         "groups": [
           {

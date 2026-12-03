@@ -45,3 +45,4 @@ Every page has `title` and `description` (one sentence, used for search and SEO)
 - Plans: Free, Pro, Team for management; servers can also be bought pay-as-you-go from a wallet.
 - Team roles: Owner, Admin, Developer, Viewer.
 - The CLI is `symplax` on npm; API keys start with `sk_live_`.
+- Symplax can also be self-hosted (the `selfhost/` pages): an installer on a fresh Ubuntu 22.04+ or Debian 12+ server, no plans or billing, first account is the admin then invite-only, free addresses are `*.sslip.io`, no Sign in with GitHub. It is in beta.

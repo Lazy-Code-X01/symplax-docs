@@ -1,0 +1,59 @@
+---
+title: "Updates"
+description: "Update Symplax from the dashboard or the command line, and keep your servers' agents current."
+icon: "arrows-rotate"
+---
+
+## Update Symplax
+
+<Tabs>
+  <Tab title="From the dashboard">
+    Open **Settings**, then **Updates**. When a newer version exists, the page says so and the bell
+    tells the admin. Click **Update to** the new version.
+
+    It downloads the new version and restarts, which takes a few minutes. The page reloads when it
+    is done.
+  </Tab>
+  <Tab title="From the server">
+    On the server Symplax is installed on, run the installer again:
+
+    ```bash
+    curl -fsSL https://symplax.com/install.sh | sudo bash
+    ```
+
+    To stay on a version, name it:
+
+    ```bash
+    curl -fsSL https://symplax.com/install.sh | SYMPLAX_VERSION=0.1.10 sudo -E bash
+    ```
+  </Tab>
+</Tabs>
+
+Either way, your accounts, apps, databases, secrets and backups are kept, and the database
+updates itself.
+
+### A backup is taken first
+
+If you turned on [Symplax's own backup](/selfhost/backup-and-restore), an update backs up before it
+changes anything, and stops if it cannot. Nothing is changed without a copy.
+
+To update anyway, for example when your storage is down:
+
+```bash
+curl -fsSL https://symplax.com/install.sh | SYMPLAX_SKIP_BACKUP=1 sudo -E bash
+```
+
+## Update the agents on your servers
+
+Each server runs a small agent. After Symplax updates, an agent that is behind updates itself
+within the hour. **Settings**, then **Updates** lists them, with an **Update** button for any that
+has not. Each server's page also shows its agent version.
+
+To turn the automatic update off, add `SYMPLAX_AGENT_AUTO_UPDATE=off` to `/opt/symplax/.env`, then
+run `cd /opt/symplax && docker compose up -d`.
+
+## If an update does not finish
+
+`/var/log/symplax-update.log` shows where an update started from the dashboard stopped. For one
+run from the command line, the installer's own output and `/var/log/symplax-install.log` say
+where. Running the installer again is always safe.

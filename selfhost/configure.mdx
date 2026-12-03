@@ -1,0 +1,134 @@
+---
+title: "Set up your install"
+description: "Invite teammates, set up email, connect GitHub, choose addresses and domains, and connect backup storage."
+icon: "sliders"
+---
+
+Everything here is optional. Symplax works as soon as you have an admin account. Add these as you
+need them.
+
+Some settings live in `/opt/symplax/.env`. After you change that file, apply it:
+
+```bash
+cd /opt/symplax && docker compose up -d
+```
+
+## Teammates
+
+Sign-up is closed once the first account exists, so nobody who finds your address can create an
+account. To bring someone in:
+
+<Steps>
+  <Step title="Invite them">
+    Open **Settings**, then **Team**, enter their email and pick a [role](/teams/roles).
+  </Step>
+  <Step title="Send the link">
+    If email is [set up](#email), Symplax sends the invitation. If not, copy the invite link from
+    the list of pending invites and send it yourself.
+  </Step>
+  <Step title="They create an account">
+    They open the link and sign up. Only the invited email address can use it.
+  </Step>
+</Steps>
+
+<Warning>
+  To let anyone create an account, add `SYMPLAX_OPEN_SIGNUP=true` to `.env`. Do this only on a
+  private network. On a public address it lets anyone in who finds it.
+</Warning>
+
+### Reset a password without email
+
+With no email set up there is no reset link. From the server, give an account a new password:
+
+```bash
+cd /opt/symplax && docker compose exec api node dist/scripts/reset_password.js you@example.com
+```
+
+It prints the new password once, and signs that account out everywhere. Add `--admin` to also make
+the account an admin of this install.
+
+## Email
+
+Without email, Symplax still works. Messages are written to the API's logs instead of sent, and
+people do not have to verify their email address.
+
+To send real email, add one of these to `.env`:
+
+<Tabs>
+  <Tab title="SMTP">
+    ```bash
+    SMTP_HOST=smtp.example.com
+    SMTP_PORT=587
+    SMTP_USER=your-user
+    SMTP_PASSWORD=your-password
+    EMAIL_FROM_ADDRESS=symplax@example.com
+    EMAIL_FROM_NAME=Symplax
+    ```
+    Port 587 is the default. Port 465 uses implicit TLS.
+  </Tab>
+  <Tab title="Resend">
+    ```bash
+    RESEND_API_KEY=your-key
+    EMAIL_FROM_ADDRESS=symplax@example.com
+    EMAIL_FROM_NAME=Symplax
+    ```
+  </Tab>
+</Tabs>
+
+Set `EMAIL_FROM_ADDRESS` to an address your provider allows you to send from.
+
+## GitHub
+
+Public repositories deploy without any setup. For private repositories, and for deploying when
+you push, connect GitHub.
+
+Open **Settings**, then **GitHub**, and follow the steps. Symplax creates a GitHub App on your
+own GitHub account, with read access to your code and permission to add the webhook that
+announces pushes. Install it on the repositories you want to deploy.
+
+<Note>
+  GitHub needs to reach your Symplax address to send pushes, so the address must be public.
+  There is no **Sign in with GitHub** on a self-hosted install. People sign in with email and
+  password.
+</Note>
+
+## Addresses and domains
+
+Every app gets a free address built from your server's IP, for example
+`blog.203-0-113-7.sslip.io`, with an HTTPS certificate. It is marked as temporary in the
+dashboard because sslip.io is a shared service, and its certificate limits are shared with
+everyone who uses it.
+
+For anything that matters, add your own domain. Point its `A` record at the server, then add it
+to the app. See [Domains](/apps/domains).
+
+## Backup storage
+
+App and database backups, and Symplax's own backups, are saved to the server's own disk until you
+connect storage. A copy on the server's disk is lost if the server is.
+
+To save them somewhere else, open **Settings**, then **Storage**, and connect any S3-compatible
+store. Symplax writes, reads and deletes a test file before it saves the details, so a wrong key
+fails straight away.
+
+<Note>
+  You cannot disconnect or switch storage while it still holds backups. Delete or move them
+  first.
+</Note>
+
+## Usage data
+
+Once a day, an install sends Symplax a few anonymous numbers so we can see how many installs
+exist and which versions they run. It is on by default.
+
+It sends:
+
+- A random id the install made for itself.
+- The Symplax version, the operating system and its version, and the processor type.
+- How many accounts, servers, apps and databases the install has.
+
+It never sends emails, names, passwords, keys, domains, IP addresses, server, app or database
+names, repositories, variables, logs or backups.
+
+To turn it off, add `SYMPLAX_TELEMETRY=off` to `.env` and apply it as shown at the top of this
+page. To install with it off from the start, add `SYMPLAX_TELEMETRY=off` before `sudo -E bash`.

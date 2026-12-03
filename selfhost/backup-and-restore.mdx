@@ -1,0 +1,94 @@
+---
+title: "Backup and restore"
+description: "Back up Symplax itself, and rebuild it on a new server if the old one is lost."
+icon: "life-ring"
+---
+
+Symplax can back itself up: its accounts, servers and settings, and the keys that open every
+password and variable it stores. If the server it runs on is lost, a new server can take over
+from the backup.
+
+It does **not** include your apps or their data. Those have their own backups, on the
+**Backups** page and in each [database](/databases/backups), and they go off the server when you
+[connect storage](/selfhost/configure#backup-storage).
+
+<Warning>
+  Backup is **off** until you turn it on. Until then, nothing protects Symplax itself.
+</Warning>
+
+## Turn it on
+
+<Steps>
+  <Step title="Connect storage">
+    Open **Settings**, then **Storage**, and connect an S3-compatible store. A copy that only
+    sits on the server's own disk is lost with the server.
+  </Step>
+  <Step title="Turn on Symplax Backup">
+    On the same page, find **Symplax Backup** and click **Turn On**.
+  </Step>
+  <Step title="Save the recovery key">
+    Symplax shows a **Recovery Key**. Save it somewhere safe, like a password manager, then tick
+    **I saved the recovery key** and click **Done**. The panel stays open until you do.
+  </Step>
+</Steps>
+
+The recovery key opens your backups. If the server is lost and you do not have the key, the
+backups cannot be opened. While Symplax is running you can show it again with the key icon on
+the card.
+
+From then on Symplax backs itself up every night at 03:30 server time, and before every
+update. It keeps the last seven, on the server and in your storage. If a backup fails, or cannot
+reach your storage, the admins get a notice in the bell.
+
+The icons on the card let you back up right now, download the latest copy, show the recovery
+key, or turn backups off.
+
+## What a backup holds
+
+One encrypted file, opened only with the recovery key:
+
+- The database: accounts, servers, apps, teams, settings and stored secrets.
+- Symplax's settings file, `/opt/symplax/.env`, with the keys that open those secrets.
+- The key Symplax uses to reach its own server.
+
+## If the server is lost
+
+<Steps>
+  <Step title="Make a new server">
+    Use Ubuntu 22.04 or newer, or Debian 12 or newer, and get the newest backup onto it, from
+    your storage or from an earlier download.
+  </Step>
+  <Step title="Run the installer in restore mode">
+    ```bash
+    curl -fsSL https://symplax.com/install.sh | SYMPLAX_RESTORE=/root/symplax-backup-2026-12-01-0330.symbak sudo -E bash
+    ```
+    It asks for the recovery key, installs Symplax and puts everything back. To give the key
+    up front, add `SYMPLAX_RECOVERY_KEY=` followed by the key.
+  </Step>
+  <Step title="Sign in as before">
+    Your accounts, servers and settings are back.
+  </Step>
+</Steps>
+
+<Warning>
+  Turn the old server off first. Two Symplaxes must not look after the same servers.
+</Warning>
+
+### If the new server has a new address
+
+A free `sslip.io` address follows the server's IP, so a new server gets a new one, and your
+connected servers still look for the old one. Open **Settings**, then **Storage**, and press
+**Reconnect Servers**. A server whose login no longer works is named, and you connect it again
+from its own page.
+
+If you use GitHub, check the app's web addresses under **Settings**, then **GitHub**. A dashboard
+on its own domain keeps it: point the domain at the new server.
+
+## Good to know
+
+- Apps that ran on the lost server are gone with it. Deploy them again from Git, and restore
+  their databases from their backups.
+- A backup restores into the same Symplax version or a newer one, never an older one.
+- Restoring needs a server with no Symplax on it yet.
+- A restore you have never tried is a guess. When you can, try one on a spare server before you
+  need it.

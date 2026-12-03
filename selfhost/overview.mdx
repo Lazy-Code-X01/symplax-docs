@@ -1,0 +1,67 @@
+---
+title: "Self-hosting overview"
+description: "Run Symplax itself on a server you own, with every feature unlocked and no Symplax account."
+icon: "server"
+---
+
+Symplax is also software you can install on your own server. You get the same dashboard for
+deploying apps, databases, domains and monitoring. It runs on your server, keeps its data there,
+and needs no Symplax account.
+
+<Note>
+  Self-hosted Symplax is in beta. It runs real apps, but it is new. Turn on
+  [Symplax's own backup](/selfhost/backup-and-restore) before you depend on it.
+</Note>
+
+## What you get
+
+- **Every feature, no limits.** An install has no plans, wallet or billing. Everyone on it has
+  what the Team plan has: unlimited servers, apps, databases and cron jobs, plus teams and roles.
+- **Builds on your own server.** Apps are built on the server they deploy to. No outside build
+  service is involved.
+- **Your data stays on your server.** Accounts, environment variables and server keys are stored
+  there, encrypted.
+- **Updates from the dashboard.** One button, with a backup taken first. See [Updates](/selfhost/updates).
+- **Symplax backs itself up.** Nightly, encrypted, and restorable onto a new server. See
+  [Backup and restore](/selfhost/backup-and-restore).
+
+## How it differs from the hosted Symplax
+
+| | Hosted (symplax.com) | Self-hosted |
+| --- | --- | --- |
+| Plans, wallet, billing | Free, Pro and Team | None. Everything is unlocked |
+| Servers | Connect your own, or buy one from Symplax | Connect servers you own |
+| Free app address | `name.symplax.app` | `name.1-2-3-4.sslip.io`, shown as temporary |
+| Sign-up | Open to anyone | The first account is the admin, then by invite only |
+| Sign in with GitHub | Yes | No. Email and password |
+| Email | Always sent | Optional. You set up your own |
+| Backup storage | Managed by Symplax | The server's disk, or your own S3-compatible storage |
+| Updates | Automatic | You choose when |
+
+Everything you do with apps, databases, domains, cron jobs, workers, rollbacks, one-click apps
+and teams works the same way. The [guides](/quickstart) apply as they are, except where this
+table says otherwise.
+
+## What you need
+
+- A fresh server running Ubuntu 22.04 or newer, or Debian 12 or newer, on x86_64 or arm64.
+- 2 GB of memory (4 GB is comfortable) and 15 GB of free disk.
+- A public IPv4 address, and ports 80 and 443 free.
+
+Symplax runs on that server and connects it as your first server, so you can deploy apps to the
+same machine straight away. You can connect more servers later.
+
+<CardGroup cols={2}>
+  <Card title="Install" icon="download" href="/selfhost/install">
+    One command, then create your admin account in the browser.
+  </Card>
+  <Card title="Set it up" icon="sliders" href="/selfhost/configure">
+    Teammates, email, GitHub, domains and storage.
+  </Card>
+  <Card title="Updates" icon="arrows-rotate" href="/selfhost/updates">
+    Move to a new version, and keep your servers' agents current.
+  </Card>
+  <Card title="Backup and restore" icon="life-ring" href="/selfhost/backup-and-restore">
+    Protect Symplax itself, and rebuild it on a new server.
+  </Card>
+</CardGroup>
