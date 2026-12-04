@@ -23,7 +23,7 @@ You never need to edit DNS for the subdomain.
 
 <Steps>
   <Step title="Enter the domain">
-    Open your app, go to **Settings**, click **Add domain** under **Domains**, type your domain, for example `example.com`, and click **Add**. You can also set it in the **Domain** field when you first deploy.
+    Open your app, go to **Settings**, click **Add domain** under **Domains**, type your domain, for example `example.com`, and click **Add**. You can also set it in the **Domain** field when you first deploy. As you type it there, Symplax shows where the domain points today and the record to add. It never stops the deploy: you can point the domain afterwards.
   </Step>
   <Step title="Create an A record">
     Until the domain is set up, its row shows the record to create. It is an **A** record whose value is your server's IP address.
@@ -65,7 +65,7 @@ Certificates for custom domains come from Let's Encrypt, issued by certbot on yo
 - **When you save a domain**, Symplax updates nginx and requests a certificate straight away.
 - **If DNS was not ready**, which is common when a domain still points at your old host, Symplax keeps checking whether the domain now resolves to your server: every minute for the first hour after you add it, then every ten minutes. When it does, it requests the certificate for you, with no redeploy needed. After a failed attempt it waits 15 minutes in that first hour and an hour after that, to stay within Let's Encrypt's rate limits.
 - **If something else is in the way**, the Domains card says so: a CAA record that does not allow Let's Encrypt, an IPv6 (AAAA) record pointing elsewhere, or the reason the last attempt failed.
-- **Renewal** is handled by certbot's scheduled renewal on your server.
+- **Renewal** is automatic. Symplax asks for a new certificate once the current one has 25 days left, and a domain with a valid certificate shows when it expires.
 
 Each row tells you what its name resolves to today:
 
