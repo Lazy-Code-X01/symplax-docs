@@ -45,9 +45,10 @@ curl -fsSL https://symplax.com/install.sh | SYMPLAX_SKIP_BACKUP=1 sudo -E bash
 
 ## Update the agents on your servers
 
-Each server runs a small agent. After Symplax updates, an agent that is behind updates itself
-within the hour. **Settings**, then **Updates** lists them, with an **Update** button for any that
-has not. Each server's page also shows its agent version.
+Each server runs a small agent. The **Update** button in **Settings**, then **Updates**, updates
+Symplax and, once it is back, the agents that are behind. An agent that is behind also updates
+itself within the hour. If Symplax is current and an agent is still behind, the same button reads
+**Update servers**. Each server's page also shows its agent version.
 
 To turn the automatic update off, add `SYMPLAX_AGENT_AUTO_UPDATE=off` to `/opt/symplax/.env`, then
 run `cd /opt/symplax && docker compose up -d`.
