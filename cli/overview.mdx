@@ -36,6 +36,19 @@ Open it on any device, your phone included, and enter the code.
 The login is an [API key](/api/keys) named after your machine, such as "CLI on my-laptop". You
 can see and revoke it in **Settings**, **API Keys**. `symplax logout` forgets it on this machine.
 
+## Self-hosted Symplax
+
+The CLI talks to Symplax Cloud unless you tell it otherwise. To use [your own
+install](/selfhost/overview), sign in with your dashboard's address and `/api` on the end:
+
+```bash
+symplax login --api-url https://symplax.example.com/api
+```
+
+You approve the code in your own dashboard. The address is saved with the login, so later
+commands and `symplax mcp` go to your install too. To switch back to Symplax Cloud, run
+`symplax logout`, then `symplax login`.
+
 ## Commands
 
 | Command | What it does |

@@ -47,6 +47,10 @@ let your CI run the deploy instead.
 `symplax deploy` follows the build and exits with code `1` if the deploy fails, so the job fails
 with it. `SYMPLAX_API_KEY` always wins over a saved login, so CI never needs `symplax login`.
 
+On a [self-hosted install](/selfhost/overview), make the key in your own dashboard and set
+`SYMPLAX_API_URL` next to it, such as `https://symplax.example.com/api`. The CI runner must be
+able to reach that address.
+
 <Tip>
   Deploying several apps? Run one `symplax deploy` per app, in the order they need to go out,
   for example the API before the frontend.
