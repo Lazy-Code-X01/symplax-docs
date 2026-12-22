@@ -249,6 +249,50 @@ function bend(a, c, b, steps = 18) {
   return out;
 }
 
+/** A house with a pitched roof, a door and a lit window. */
+function house(p, x, w, h, ridge = 22) {
+  const { edge, line, r } = p;
+  const base = GROUND;
+  const top = base - h;
+  const apex = [x + w / 2, top - ridge];
+  const front = [[x, top], [x + w, top], [x + w, base], [x, base]];
+  const gable = [[x, top], apex, [x + w, top]];
+  const side = [[x + w, top], [x + w + DEPTH, top - RISE], [x + w + DEPTH, base - RISE], [x + w, base]];
+  const roof = [apex, [apex[0] + DEPTH, apex[1] - RISE], [x + w + DEPTH, top - RISE], [x + w, top]];
+  let edges = p.shape(front) + edge(gable[0], gable[1]) + edge(gable[1], gable[2]);
+  edges += edge(apex, roof[1]) + edge(roof[1], roof[2]) + edge(front[1], side[1]) + edge(side[1], side[2]) + edge(side[3], side[2]);
+  let shade = '';
+  for (let hx = x + w + 1.4; hx < x + w + DEPTH - 0.4; hx += 2.1) {
+    const shift = ((hx - (x + w)) / DEPTH) * RISE;
+    shade += line([hx, base - shift], [hx, base - shift - (h - RISE) * (0.55 + 0.45 * r())]);
+  }
+  for (let k = 1; k < 6; k++) {
+    const t = k / 6;
+    const a = [apex[0] + (x + w - apex[0]) * t, apex[1] + (top - apex[1]) * t];
+    shade += line(a, [a[0] + DEPTH, a[1] - RISE]);
+  }
+  const dx = x + 8;
+  const door = edge([dx, base], [dx, base - 16]) + edge([dx, base - 16], [dx + 9, base - 16]) + edge([dx + 9, base - 16], [dx + 9, base]);
+  const win = `M${n(x + w - 20)},${n(top + 10)}h11v9h-11z`;
+  const cross = `M${n(x + w - 14.5)},${n(top + 10)}v9M${n(x + w - 20)},${n(top + 14.5)}h11`;
+  return [
+    { paper: [front, gable, side, roof] },
+    { d: shade, w: 0.8, o: 0.55 },
+    { d: edges + door, w: 1.15, o: 0.92 },
+    { d: win, fill: 'accent', fo: 0.75, w: 0.8 },
+    { d: cross, w: 0.8, o: 0.7 },
+  ];
+}
+
+/** A rack drawn in dashes: one not there yet. */
+function dashedRack(p, x, w, h) {
+  const top = GROUND - h;
+  const d = `M${x},${GROUND}V${top}H${x + w}V${GROUND}M${x + w},${top}L${x + w + DEPTH},${top - RISE}V${GROUND - RISE}M${x},${top}L${x + DEPTH},${top - RISE}H${x + w + DEPTH}`;
+  let units = '';
+  for (let u = 1; u < 4; u++) units += `M${x + 4},${n(top + (h * u) / 4)}H${x + w - 4}`;
+  return [{ d: d + units, w: 1.1, o: 0.6, dash: '3 3.5' }];
+}
+
 // ---- The drawings ----
 
 const DRAWINGS = {
@@ -432,9 +476,31 @@ const DRAWINGS = {
       { d: trace(p.ring(168, GROUND - 52, 2)), fill: 'accent', fo: 0.85, w: 0.9 },
     ];
   },
+  /** A house with a rack of its own beside it, joined by a cable: Symplax at home. */
+  home(p) {
+    const cable = bend([118, GROUND - 6], [128, GROUND + 2], [140, GROUND - 14], 14);
+    return [...house(p, 46, 62, 46), { d: trace(cable), w: 1.1, o: 0.8 }, ...rack(p, 138, 34, 64, 4)];
+  },
+
+  /** Two gears turning together: settings. */
+  gears(p) {
+    return [...gear(p, 84, 64, 24, 10, 0.1), ...gear(p, 134, 82, 15, 7, 0.45)];
+  },
+
+  /** A rack with a round arrow turning beside it: an update. */
+  update(p) {
+    const loop = p.ring(150, 64, 20, 20, 1.25, 2.95, 28);
+    return [...rack(p, 56, 44, 64, 4), ...arrow(p, loop), { d: trace(p.ring(150, 64, 3)), fill: 'accent', fo: 0.85, w: 0.9 }];
+  },
+
+  /** A rack and a dashed rack, an arrow from one to the other: restoring onto a new machine. */
+  restore(p) {
+    return [...rack(p, 40, 42, 66, 4), ...dashedRack(p, 140, 42, 66), ...arrow(p, bend([74, 36], [114, 4], [150, 34]), { dash: '3 3' })];
+  },
 };
 
-const SEEDS = { town: 11, deploy: 13, databases: 23, backups: 29, 'ssh-key': 47, team: 53, terminal: 59, workers: 61, clock: 67, catalog: 71, 'buy-server': 73, 'connect-server': 79 };
+
+const SEEDS = { town: 11, deploy: 13, databases: 23, backups: 29, 'ssh-key': 47, team: 53, terminal: 59, workers: 61, clock: 67, catalog: 71, 'buy-server': 73, 'connect-server': 79, home: 83, gears: 89, update: 97, restore: 101 };
 
 function render(name, theme) {
   const p = pen(SEEDS[name]);

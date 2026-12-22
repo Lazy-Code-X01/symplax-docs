@@ -138,15 +138,21 @@
         "tab": "Self-hosting",
         "groups": [
           {
-            "group": "Self-hosting",
+            "group": "Get started",
+            "icon": "rocket",
             "pages": [
               "selfhost/overview",
-              "selfhost/install",
+              "selfhost/install"
+            ]
+          },
+          {
+            "group": "Run it",
+            "icon": "house-laptop",
+            "pages": [
               "selfhost/configure",
               "selfhost/updates",
               "selfhost/backup-and-restore"
-            ],
-            "icon": "house-laptop"
+            ]
           }
         ]
       },

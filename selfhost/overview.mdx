@@ -1,17 +1,62 @@
 ---
 title: "Self-hosting overview"
+sidebarTitle: "Overview"
+mode: "wide"
 description: "Run Symplax itself on a server you own, with every feature unlocked and no Symplax account."
-icon: "server"
+icon: "house-laptop"
 ---
 
-Symplax is also software you can install on your own server. You get the same dashboard for
-deploying apps, databases, domains and monitoring. It runs on your server, keeps its data there,
-and needs no Symplax account.
+import { DrawingCard } from '/snippets/drawing.jsx';
+
+<div className="not-prose grid items-center gap-8 overflow-hidden rounded-3xl border border-zinc-950/10 bg-zinc-50 px-8 py-10 dark:border-white/10 dark:bg-white/[0.03] md:grid-cols-[1.1fr_1fr] md:px-12 md:py-14">
+  <div>
+    <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white md:text-5xl" style={{ textWrap: 'balance' }}>
+      Run Symplax yourself.
+    </h1>
+    <p className="mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      The same dashboard for apps, databases, domains and monitoring, installed on a server you own.
+      Every feature unlocked, your data on your machine, and no Symplax account.
+    </p>
+    <div className="mt-6 overflow-x-auto whitespace-nowrap rounded-xl border border-zinc-950/10 bg-white px-4 py-3 font-mono text-[12px] text-zinc-800 dark:border-white/10 dark:bg-black dark:text-zinc-200">
+      curl -fsSL https://symplax.com/install.sh | sudo bash
+    </div>
+    <div className="mt-6 flex flex-wrap gap-3">
+      <a href="/selfhost/install" className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+        Install Symplax
+      </a>
+      <a href="https://github.com/symplax/symplax" className="rounded-full border border-zinc-950/15 px-5 py-2.5 text-sm font-medium text-zinc-950 hover:border-zinc-950/40 dark:border-white/15 dark:text-white dark:hover:border-white/40">
+        View the code
+      </a>
+    </div>
+  </div>
+  <div className="flex justify-center md:justify-end">
+    <img src="/images/drawings/home-light.svg" alt="" width={400} className="block dark:hidden" noZoom />
+    <img src="/images/drawings/home-dark.svg" alt="" width={400} className="hidden dark:block" noZoom />
+  </div>
+</div>
 
 <Note>
   Self-hosted Symplax is in beta. It runs real apps, but it is new. Turn on
   [Symplax's own backup](/selfhost/backup-and-restore) before you depend on it.
 </Note>
+
+## Start here
+
+<CardGroup cols={4}>
+  <DrawingCard name="terminal" title="Install" href="/selfhost/install">
+    One command, then create your admin account in the browser.
+  </DrawingCard>
+  <DrawingCard name="gears" title="Set it up" href="/selfhost/configure">
+    Teammates, email, GitHub, domains and storage.
+  </DrawingCard>
+  <DrawingCard name="update" title="Updates" href="/selfhost/updates">
+    Move to a new version, and keep your servers' agents current.
+  </DrawingCard>
+  <DrawingCard name="restore" title="Backup and restore" href="/selfhost/backup-and-restore">
+    Protect Symplax itself, and rebuild it on a new server.
+  </DrawingCard>
+</CardGroup>
+
 
 ## What you get
 
@@ -25,9 +70,9 @@ and needs no Symplax account.
 - **Symplax backs itself up.** Nightly, encrypted, and restorable onto a new server. See
   [Backup and restore](/selfhost/backup-and-restore).
 
-## How it differs from the hosted Symplax
+## How it differs from Symplax Cloud
 
-| | Hosted (symplax.com) | Self-hosted |
+| | Symplax Cloud (symplax.com) | Self-hosted |
 | --- | --- | --- |
 | Plans, wallet, billing | Free, Pro and Team | None. Everything is unlocked |
 | Servers | Connect your own, or buy one from Symplax | Connect servers you own |
@@ -39,7 +84,7 @@ and needs no Symplax account.
 | Updates | Automatic | You choose when |
 
 Everything you do with apps, databases, domains, cron jobs, workers, rollbacks, one-click apps
-and teams works the same way. The [guides](/quickstart) apply as they are, except where this
+and teams works the same way. The [Cloud guides](/cloud/overview) apply as they are, except where this
 table says otherwise.
 
 ## What you need
@@ -56,18 +101,3 @@ same machine straight away. You can connect more servers later.
 Symplax is open source. The code is at [github.com/symplax/symplax](https://github.com/symplax/symplax).
 
 Symplax is licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (AGPL-3.0). You can run it, change it and share it under those terms. If you change Symplax and let other people use your changed version over a network, the AGPL requires you to offer them that version's source code.
-
-<CardGroup cols={2}>
-  <Card title="Install" icon="download" href="/selfhost/install">
-    One command, then create your admin account in the browser.
-  </Card>
-  <Card title="Set it up" icon="sliders" href="/selfhost/configure">
-    Teammates, email, GitHub, domains and storage.
-  </Card>
-  <Card title="Updates" icon="arrows-rotate" href="/selfhost/updates">
-    Move to a new version, and keep your servers' agents current.
-  </Card>
-  <Card title="Backup and restore" icon="life-ring" href="/selfhost/backup-and-restore">
-    Protect Symplax itself, and rebuild it on a new server.
-  </Card>
-</CardGroup>
