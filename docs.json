@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "aspen",
   "name": "Symplax",
-  "description": "Deploy apps, databases and servers on your own VPS, with a Vercel-like experience. Guides, CLI and API reference.",
+  "description": "Deploy apps and databases with Symplax Apps, or on your own server with Symplax Cloud. Guides, CLI and API reference.",
   "colors": {
     "primary": "#10B77F",
     "light": "#12D393",
@@ -22,12 +22,46 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Symplax Apps",
+        "groups": [
+          {
+            "group": "Get started",
+            "icon": "rocket",
+            "pages": [
+              "index",
+              "symplax-apps/quickstart",
+              "symplax-apps/plans"
+            ]
+          },
+          {
+            "group": "Your apps",
+            "icon": "layer-group",
+            "pages": [
+              "symplax-apps/deploys",
+              "symplax-apps/variables",
+              "symplax-apps/domains",
+              "symplax-apps/logs-and-monitoring",
+              "symplax-apps/history-and-rollbacks",
+              "symplax-apps/settings"
+            ]
+          },
+          {
+            "group": "Databases",
+            "icon": "database",
+            "pages": [
+              "symplax-apps/databases",
+              "symplax-apps/database-backups"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Cloud",
         "groups": [
           {
             "group": "Get started",
             "pages": [
-              "index",
+              "cloud/overview",
               "quickstart"
             ],
             "icon": "rocket"
@@ -43,7 +77,7 @@
             "icon": "server"
           },
           {
-            "group": "Apps",
+            "group": "Deploy apps",
             "pages": [
               "apps/deploy-from-github",
               "apps/docker-images",

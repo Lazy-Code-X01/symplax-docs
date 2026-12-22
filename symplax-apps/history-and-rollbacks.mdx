@@ -1,0 +1,22 @@
+---
+title: "History and rollbacks"
+description: "See every version of your app and go back to an earlier one in a click."
+icon: "clock-rotate-left"
+---
+
+The app's **History** tab lists every version, newest first. Each card shows what happened (**Live**,
+**Deploy**, **Rollback**, **Failed**, **Building** or **Rolling back**), its commit, when it started and
+how long it took. Click **Open the log** to read a version's build.
+
+## Roll back
+
+If a new version misbehaves, find an earlier version that worked and click **Roll back**. Symplax asks
+first, then puts that version live again. It does not rebuild, so it takes moments, not minutes.
+
+<Note>
+  Symplax keeps the live version and the 2 before it. To go back further, deploy that version's commit
+  again.
+</Note>
+
+A rollback stays live until your next deploy. If deploy on every push is on, your next push replaces
+it, so fix the problem in your code before you push again.

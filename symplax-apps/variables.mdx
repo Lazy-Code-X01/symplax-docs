@@ -1,0 +1,55 @@
+---
+title: "Variables"
+description: "Add secrets and settings to your app, choose which reach the build, and connect a database."
+icon: "key"
+---
+
+Variables are the settings and secrets your app reads from its environment, such as an API key. You
+manage them in the app's **Variables** tab.
+
+## Add variables
+
+Click **New Variable**, type a name and a value, and save. To add many at once, paste a whole `.env`
+file into the name box: each line becomes a variable.
+
+Variables reach your app the next time it deploys. After you save, Symplax offers **Redeploy now**.
+
+To rename a variable, click its name. Every removal asks first.
+
+## Values stay hidden
+
+Values are encrypted with AES-256 before they are stored and show as dots in the list. Click the eye
+to see one. Seeing a secret value is recorded.
+
+## Run time or build time
+
+Each variable shows who gets it:
+
+- **App**, with a lock: only the running app gets it. This is right for secrets.
+- **App and build**, with a globe: the build gets it too. Frameworks that put values into the page the
+  browser loads need this.
+
+Click the label to switch it. Names that start with `NEXT_PUBLIC_`, `VITE_`, `REACT_APP_`,
+`NUXT_PUBLIC_`, `PUBLIC_`, `GATSBY_`, `EXPO_PUBLIC_` or `VUE_APP_` always go to the build, because
+of their name.
+
+<Warning>
+  Values that reach the build of a website can end up in the page itself, where anyone using your site
+  can see them. Never give a secret one of those names.
+</Warning>
+
+## Connect a database
+
+Click **Connect Database** and pick one of your databases. Symplax adds its address to your app:
+
+| Database | Variable |
+| --- | --- |
+| PostgreSQL | `DATABASE_URL` |
+| Redis or Valkey | `REDIS_URL` |
+
+See [Databases](/symplax-apps/databases).
+
+## Export
+
+Click **Export** to **Copy all** as a `.env` block, or **Download .env**. Use the search box and the
+filter to find a variable in a long list.

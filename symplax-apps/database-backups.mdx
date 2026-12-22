@@ -1,0 +1,44 @@
+---
+title: "Database backups"
+description: "Every database is copied each day on every plan. Make your own copy before a big change, and restore any copy in a click."
+icon: "box-archive"
+---
+
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="backups" />
+
+## Daily copies
+
+Every database is copied every day at 2:00 AM Lagos time, on every plan, Free included. You do not
+need to turn anything on. The copies are stored apart from the database itself.
+
+| | Free | Starter | Developer | Company |
+| --- | --- | --- | --- | --- |
+| Daily copies kept | 7 days | 7 days | 30 days | 30 days |
+
+## Make your own copy
+
+Before a change you might want to undo, open the database's **Backups** tab and click **Back up now**.
+You can add a note, such as "Before the price change", to find it later.
+
+You can keep 3 of your own copies at a time. Delete one to make another.
+
+## Restore a copy
+
+Click **Restore** beside a copy. What is in the database now is replaced by that copy, and apps cannot
+connect until it is done.
+
+<Warning>
+  Restoring replaces everything in the database. If you might want what is there now, click **Back up
+  now** first.
+</Warning>
+
+## Download a copy
+
+Click the download button beside a copy to keep it on your own computer.
+
+## If you move to a smaller plan
+
+Databases that no longer fit are stopped, never deleted. Their backups are kept for at least 14 days, so
+you can download a copy.

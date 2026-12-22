@@ -1,0 +1,53 @@
+---
+title: "Settings"
+description: "Change where your code lives, how it is built and started, its port, health check and release command."
+icon: "sliders"
+---
+
+Open the app's **Settings** tab. Each field saves when you press Enter or leave it. Changes apply the
+next time your app deploys, and Symplax offers **Redeploy now** after you save.
+
+Domains and deploying on push are on this tab too: see [Domains](/symplax-apps/domains) and
+[Builds and deploys](/symplax-apps/deploys).
+
+## General
+
+- **Root Directory**: the folder of the repository that holds this app. Leave it as `/` for the top.
+- **Dockerfile Path**: where your `Dockerfile` is, if it is not in the root directory. Symplax finds it
+  on its own otherwise.
+
+## Runtime
+
+- **Start Command**: what starts your app, such as `node dist/index.js`. Leave it empty to use what
+  Symplax detected.
+- **Build Command**: for Node.js apps, what builds them, such as `npm run build`.
+- **Port**: the port your app listens on, such as `3000`.
+- **Health Check**: a path Symplax opens to check the app is ready, such as `/health`.
+
+Symplax picks the port in this order: a `PORT` variable if you set one, the `EXPOSE` line in the
+`Dockerfile`, the **Port** here, then `3000`. Your app must listen on `0.0.0.0`, not `localhost`.
+
+## Release command
+
+Runs before each new version goes live, such as `npx prisma migrate deploy` to update your database.
+If it fails, the new version does not go live and the old one keeps serving.
+
+## Folders kept between deploys
+
+Each deploy starts from a fresh copy of your app, so files it writes are lost. If your `Dockerfile`
+names a folder with `VOLUME`, such as `/app/uploads`, Symplax keeps what is written there between
+deploys and lists it under **Persistent Volumes** in **Settings**.
+
+<Warning>
+  Removing a folder from that list deletes what is in it when you save. It cannot be recovered.
+</Warning>
+
+## Apps without a website
+
+A bot or a queue worker has no web page. When you create the app, click **No website?** under
+**Domain**. It gets no address, and Symplax checks that it keeps running instead.
+
+## Remove this app
+
+At the bottom of **Settings**, **Remove this app** takes your app offline and deletes it. This cannot
+be undone.

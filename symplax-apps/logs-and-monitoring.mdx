@@ -1,0 +1,46 @@
+---
+title: "Logs and monitoring"
+description: "Read what your app prints, follow each build, see how the app is doing, and get an email when it stops answering."
+icon: "chart-line"
+---
+
+## Charts
+
+The app's **Overview** shows how it is doing over the last hour, 6 hours, 24 hours or 7 days:
+
+- **Requests**, with how many failed, and **Visitors**
+- **Response time**, and how much of the time the app was up
+- **Bandwidth** and **Connections**
+- **Memory**, **Processor** and **Network**
+
+Hover a chart to read a moment.
+
+## Email when your app stops answering
+
+Symplax opens each app's address once a minute. If it stops answering, you get an email saying it is
+not responding, and another when it is back up. An app that runs in the background is checked by
+staying up instead.
+
+## Logs
+
+Open the app's **Logs** tab. The switch at the top moves between two kinds.
+
+### Runtime
+
+What your app prints while it runs, newest at the bottom, live while the dot is green.
+
+- Type in the filter box to find a line.
+- Pick **All**, **Info**, **Warn** or **Error** to show one level. Warnings are amber and errors red.
+- Download the lines, or open them full screen.
+
+If your app has not started yet, Symplax offers its deploy logs instead.
+
+### Deploy
+
+What the build printed, with its status at the top. A spinner line shows while it builds, and the
+last lines turn green when the version is live.
+
+## Ask Buddy
+
+When a build fails, click **Ask Buddy** in the deploy log. Buddy reads the log and answers in the
+lower half of the log: what went wrong and how to fix it. Each plan has a number of questions a day.

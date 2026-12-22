@@ -1,0 +1,82 @@
+---
+title: "Builds and deploys"
+description: "How Symplax Apps builds your code, deploys every push, and what each plan allows for builds."
+icon: "hammer"
+---
+
+Each deploy builds your code into an image, starts it, checks that it answers, and only then sends
+visitors to it. Until the new version is ready, the old one keeps serving.
+
+## Deploy on every push
+
+A new app deploys every push to its branch. To change the branch or stop deploying on push, open the
+app's **Settings** tab and use **Auto-deploy**:
+
+- **Deploy on every push**: off means pushes do nothing, and you deploy by hand when you want your changes live.
+- **Branch**: the branch whose pushes go live.
+
+Only GitHub repositories can deploy on a push. To deploy by hand, click **Redeploy** on the app's page.
+
+<Note>
+  Changes to settings and variables apply the next time your app deploys. After you save, Symplax
+  offers **Redeploy now**.
+</Note>
+
+## How your code is built
+
+If the app's folder has a `Dockerfile`, Symplax builds it as it is. That is the way to deploy any
+language or setup the list below does not cover. To use a `Dockerfile` somewhere else, set
+**Dockerfile Path** in **Settings**.
+
+Without a `Dockerfile`, Symplax reads the files in the folder and writes one for you, checking in this order:
+
+| Stack | Detected by | Notes |
+| --- | --- | --- |
+| Laravel | `artisan` and `composer.json` | Checked before Node.js, so a Laravel app with Vite is still Laravel. |
+| Node.js | `package.json` | Next.js, Nuxt, NestJS, Express, Fastify, Remix and more. Runs `npm run start` if you have a `start` script. |
+| Static frontend | `package.json` with a `build` script and Vite, Create React App, Vue CLI or Angular | Runs your build, then serves the output folder as files. |
+| Python | `requirements.txt`, `pyproject.toml`, `setup.py` or `setup.cfg` | Django, FastAPI or Flask. |
+| Go | `go.mod` | |
+| Ruby | `Gemfile` | Rails, Rack or a plain Ruby file. |
+| Java | `pom.xml`, `build.gradle` or `build.gradle.kts` | Maven or Gradle. |
+| PHP | `composer.json` or `index.php` | |
+| Rust | `Cargo.toml` | Builds a release binary. |
+| Static HTML | `.html` files and nothing else | Serves the folder. |
+
+If nothing matches, the build stops and asks you to add a `Dockerfile`.
+
+For Node.js, Symplax uses the version you ask for in `engines.node`, `.nvmrc` or `.node-version`, and
+Node 20 if you name none. It installs with npm, Yarn or pnpm, depending on which lockfile you commit.
+
+<Tip>
+  To change how a Node.js app is built or started, set **Build Command** and **Start Command** in
+  [Settings](/symplax-apps/settings). With your own `Dockerfile`, edit the file instead.
+</Tip>
+
+## Repositories with several apps
+
+If the repository holds several apps, Symplax lists the folders it can deploy when you import it.
+Each folder becomes its own app, named after the folder. To change an app's folder later, set
+**Root Directory** in **Settings**.
+
+## Build limits
+
+Builds wait in a queue and run one or more at a time, depending on your plan. Higher plans go ahead
+in the queue.
+
+| | Free | Starter | Developer | Company |
+| --- | --- | --- | --- | --- |
+| Build minutes a month | 300 | 1,000 | 3,000 | 3,000 |
+| Longest build | 15 min | 20 min | 30 min | 45 min |
+| Builds at once | 1 | 1 | 2 | 5 |
+| Build memory | 2 GB | 2 GB | 4 GB | 8 GB |
+
+Build minutes count from when your build starts until it ends, by the second. Time waiting in the
+queue does not count. Failed builds do.
+
+## When a build fails
+
+Open the app's **Logs** tab and switch to **Deploy**. The last lines usually say what went wrong.
+Click **Ask Buddy** and Buddy reads the log and explains the problem and the fix in plain words.
+
+The version that was live before keeps serving while you fix it.

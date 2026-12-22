@@ -1,0 +1,55 @@
+---
+title: "Domains"
+description: "Every app gets a free symplax.app address with HTTPS. Add your own domain with two DNS records."
+icon: "globe"
+---
+
+## Your free address
+
+Every app with a website gets an address named after it, such as `my-app.symplax.app`, with HTTPS.
+You find it on the app's **Overview**, with **Copy** and **Visit** beside it.
+
+## Add your own domain
+
+Each app can have one domain of your own, such as `myapp.com` or `app.myapp.com`. Symplax gets and
+renews its HTTPS certificate for you, from Let's Encrypt.
+
+<Steps>
+  <Step title="Add the domain">
+    In the app's **Settings** tab, under **Domains**, click **Add domain** and type it.
+  </Step>
+  <Step title="Prove it is yours">
+    Symplax shows a `TXT` record. Add it at your DNS provider, wait a few minutes, then press the button
+    again. You can remove the `TXT` record once the domain is added.
+  </Step>
+  <Step title="Point it at your app">
+    Symplax shows an `A` record. Add it at your DNS provider. The row turns green on its own once the
+    record is seen and the certificate is ready. Click **Refresh** to look again sooner.
+  </Step>
+</Steps>
+
+<Warning>
+  It has to be an `A` record, not a `CNAME`.
+</Warning>
+
+### www and the bare domain
+
+Adding `example.com` also sets up `www.example.com`, redirecting to it with a permanent (301)
+redirect that keeps the page visitors asked for. Adding `www.example.com` does the same the other
+way. You can remove the redirect from its row.
+
+### Cloudflare
+
+If your domain goes through Cloudflare's proxy (the orange cloud), Symplax cannot see where it points.
+Set the `A` record in Cloudflare to the value Symplax shows.
+
+## How many domains
+
+| | Free | Starter | Developer | Company |
+| --- | --- | --- | --- | --- |
+| Your own domains | 3 | 5 | No limit | No limit |
+
+## Remove a domain
+
+Click **Edit** on its row and remove it. The app stops answering on that domain and stays reachable
+at its free address.

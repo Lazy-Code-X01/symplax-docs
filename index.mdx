@@ -1,7 +1,7 @@
 ---
 title: "Symplax documentation"
 sidebarTitle: "Introduction"
-description: "Deploy apps and databases to your own server, with the ease of Vercel and the price of a VPS."
+description: "Import a GitHub repository and Symplax builds it, runs it and gives it an address with HTTPS. Nothing to set up."
 icon: "house"
 mode: "wide"
 ---
@@ -11,18 +11,18 @@ import { DrawingCard } from '/snippets/drawing.jsx';
 <div className="not-prose grid items-center gap-8 overflow-hidden rounded-3xl border border-zinc-950/10 bg-zinc-50 px-8 py-10 dark:border-white/10 dark:bg-white/[0.03] md:grid-cols-[1.1fr_1fr] md:px-12 md:py-14">
   <div>
     <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white md:text-5xl" style={{ textWrap: 'balance' }}>
-      Ship to your own server.
+      Your app, live in minutes.
     </h1>
     <p className="mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-      From a GitHub repository to a live address with HTTPS, on a server you own. Deploys, databases,
-      domains, monitoring and backups, from one dashboard.
+      Import a GitHub repository. Symplax builds it, runs it and gives it an address with HTTPS.
+      Databases, domains, logs and backups sit beside it, and there is nothing to set up.
     </p>
     <div className="mt-7 flex flex-wrap gap-3">
-      <a href="/quickstart" className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+      <a href="/symplax-apps/quickstart" className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
         Deploy your first app
       </a>
-      <a href="/cli/mcp" className="rounded-full border border-zinc-950/15 px-5 py-2.5 text-sm font-medium text-zinc-950 hover:border-zinc-950/40 dark:border-white/15 dark:text-white dark:hover:border-white/40">
-        Connect your AI assistant
+      <a href="/symplax-apps/plans" className="rounded-full border border-zinc-950/15 px-5 py-2.5 text-sm font-medium text-zinc-950 hover:border-zinc-950/40 dark:border-white/15 dark:text-white dark:hover:border-white/40">
+        See the plans
       </a>
     </div>
   </div>
@@ -32,89 +32,63 @@ import { DrawingCard } from '/snippets/drawing.jsx';
   </div>
 </div>
 
-Symplax takes your code from GitHub to a live address on a server you own. Connect any VPS, or let
-Symplax set one up and pay by the hour. Every app gets a free `symplax.app` address with HTTPS, and a
-database, a custom domain, cron jobs or backups are each a few clicks away.
+Symplax Apps runs your code for you. Push to GitHub and the new version goes live. Every app gets a free
+`symplax.app` address with HTTPS, and a database, your own domain or a rollback are each a few clicks away.
+
+<Note>
+  Symplax Apps is in beta and invite only. You need an invite code to join.
+</Note>
 
 ## Start here
 
-<div className="not-prose grid gap-4 sm:grid-cols-3">
-  <DrawingCard name="connect-server" title="Connect a server" href="/servers/connect">
-    Bring a VPS from any provider with its SSH login, or buy one in Symplax.
+<CardGroup cols={3}>
+  <DrawingCard name="deploy" title="Deploy your first app" href="/symplax-apps/quickstart">
+    From a repository to a live address.
   </DrawingCard>
-  <DrawingCard name="deploy" title="Deploy your first app" href="/quickstart">
-    Pick a repository and go live in minutes, with HTTPS and an address.
+  <DrawingCard name="databases" title="Add a database" href="/symplax-apps/databases">
+    PostgreSQL, Redis or Valkey, connected to your app.
   </DrawingCard>
-  <DrawingCard name="catalog" title="Move to Symplax" href="/import/railway">
-    Bring a project over from Railway, Vercel or DigitalOcean.
+  <DrawingCard name="backups" title="Backups" href="/symplax-apps/database-backups">
+    A copy of every database, every day.
   </DrawingCard>
-</div>
+</CardGroup>
 
 ## Run your app
 
 <CardGroup cols={4}>
-  <Card title="Deploys" icon="rocket" href="/apps/deploy-from-github">
-    From GitHub or a Docker image.
+  <Card title="Builds and deploys" icon="hammer" href="/symplax-apps/deploys">
+    How your code is built, and deploying on every push.
   </Card>
-  <Card title="Databases" icon="database" href="/databases/overview">
-    PostgreSQL, MySQL, MongoDB, Redis and more.
+  <Card title="Variables" icon="key" href="/symplax-apps/variables">
+    Secrets and settings, at run time and build time.
   </Card>
-  <Card title="Domains" icon="globe" href="/apps/domains">
-    Your own domain, with HTTPS.
+  <Card title="Domains" icon="globe" href="/symplax-apps/domains">
+    Your free address, or your own domain.
   </Card>
-  <Card title="Variables" icon="key" href="/apps/environment-variables">
-    Secrets, encrypted and masked.
+  <Card title="Logs and monitoring" icon="chart-line" href="/symplax-apps/logs-and-monitoring">
+    What your app prints, and how it is doing.
   </Card>
-  <Card title="Monitoring" icon="chart-line" href="/servers/monitoring">
-    Live CPU, memory and disk.
+  <Card title="History and rollbacks" icon="clock-rotate-left" href="/symplax-apps/history-and-rollbacks">
+    Every version, and going back to one.
   </Card>
-  <Card title="Backups" icon="box-archive" href="/databases/backups">
-    On a schedule, restored in one click.
+  <Card title="Settings" icon="sliders" href="/symplax-apps/settings">
+    Start command, port, health check and more.
   </Card>
-  <Card title="Cron jobs" icon="clock" href="/apps/cron-jobs">
-    Commands on a schedule.
+  <Card title="Databases" icon="database" href="/symplax-apps/databases">
+    Browse data, run queries, connect from outside.
   </Card>
-  <Card title="Teams" icon="users" href="/teams/roles">
-    Roles for who sees what.
-  </Card>
-</CardGroup>
-
-## Build on Symplax
-
-<CardGroup cols={4}>
-  <Card title="MCP" icon="robot" href="/cli/mcp">
-    Let Claude Code, Cursor or Codex deploy for you.
-  </Card>
-  <Card title="CLI" icon="terminal" href="/cli/overview">
-    Deploy, read logs and roll back from your terminal.
-  </Card>
-  <Card title="API" icon="code" href="/api/keys">
-    Scoped keys for scripts and CI.
-  </Card>
-  <Card title="Self-hosting" icon="server" href="/selfhost/overview">
-    Run Symplax itself on your own server.
+  <Card title="Plans" icon="wallet" href="/symplax-apps/plans">
+    What each plan includes, and paying in naira.
   </Card>
 </CardGroup>
 
-## How Symplax works
+## Other ways to run Symplax
 
-<Steps>
-  <Step title="Bring a server">
-    Connect a VPS you already have from any provider with its SSH login, or buy one in Symplax and
-    pay by the hour. See [Connect a server](/servers/connect).
-  </Step>
-  <Step title="Deploy an app">
-    Pick a GitHub repository. Symplax detects the stack, builds it, and starts it on your server
-    with zero downtime. Every app gets a free `symplax.app` address with HTTPS.
-  </Step>
-  <Step title="Add what it needs">
-    A database, environment variables, a custom domain, cron jobs, backups. Each is a few clicks,
-    and each runs on your server.
-  </Step>
-</Steps>
-
-## For your AI assistant
-
-These docs are also available as plain text for AI tools: add `.md` to any page address, or
-point your assistant at `/llms.txt`. Add the [Symplax MCP server](/cli/mcp), and an
-assistant like Claude Code, Cursor or Codex can deploy, read logs and set up databases for you.
+<CardGroup cols={2}>
+  <Card title="Symplax Cloud" icon="cloud" href="/cloud/overview">
+    Deploy to a server you own, with Symplax managing it for you.
+  </Card>
+  <Card title="Self-hosting" icon="house-laptop" href="/selfhost/overview">
+    Run all of Symplax yourself, free and open source.
+  </Card>
+</CardGroup>

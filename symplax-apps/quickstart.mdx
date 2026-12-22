@@ -1,0 +1,72 @@
+---
+title: "Deploy your first app"
+sidebarTitle: "Quickstart"
+description: "Join Symplax Apps with an invite code, import a GitHub repository and get a live address with HTTPS."
+icon: "rocket"
+---
+
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="deploy" />
+
+You import a GitHub repository. Symplax builds it, runs it and gives it an address with HTTPS. You
+choose nothing else up front: the settings it guesses can be changed later.
+
+## Join Symplax Apps
+
+<Steps>
+  <Step title="Create an account">
+    Sign up at [symplax.com](https://symplax.com) with your email or GitHub.
+  </Step>
+  <Step title="Use your invite code">
+    Symplax Apps is invite only during the beta. Open the [pricing page](https://symplax.com/pricing),
+    type your code in **Have an invite code?** and click **Join Free**. The Free plan needs no card.
+  </Step>
+  <Step title="Open Apps">
+    You land on your apps. If you also use Symplax Cloud, the **Apps** and **Cloud** switch at the top
+    left moves between the two.
+  </Step>
+</Steps>
+
+## Deploy an app
+
+<Steps>
+  <Step title="Start a new app">
+    Click **New app**.
+  </Step>
+  <Step title="Import a repository">
+    Pick a repository from the list and click **Import**. The first time, Symplax sends you to GitHub to
+    install the Symplax GitHub App: choose which repositories it may read, public or private, then
+    come back. You can also paste a Git URL.
+
+    If the repository holds several apps, choose the folder to deploy.
+  </Step>
+  <Step title="Name it">
+    The name becomes your free address, such as `my-app.symplax.app`.
+  </Step>
+  <Step title="Add what it needs">
+    Each of these is optional and can be changed after the first deploy:
+
+    - **Domain**: your own domain, or leave it blank for the free address. Click **No website?** for an
+      app that has no web page, like a bot or a queue worker.
+    - **Database**: connect a database you already made. Symplax sets `DATABASE_URL` or `REDIS_URL` for you.
+    - **Environment variables**: add them one by one, or paste a whole `.env` file into a name box.
+    - **Release command**: runs before each new version starts, for example `npx prisma migrate deploy`.
+  </Step>
+  <Step title="Deploy">
+    Click **Deploy**. You follow the build on the app's page, and the app goes live when it is done.
+  </Step>
+</Steps>
+
+The first build usually takes a few minutes. Later builds reuse what did not change and are faster.
+
+## What happens next
+
+- Every push to the app's branch deploys a new version, unless you turn that off. See [Builds and deploys](/symplax-apps/deploys).
+- If a build fails, open its log. **Ask Buddy** reads the log and explains what went wrong.
+- If a new version misbehaves, [roll back](/symplax-apps/history-and-rollbacks) to the one before.
+
+<Tip>
+  Your app must listen on `0.0.0.0`, not `localhost`, or visitors cannot reach it. To change the port
+  Symplax sends traffic to, see [Settings](/symplax-apps/settings).
+</Tip>

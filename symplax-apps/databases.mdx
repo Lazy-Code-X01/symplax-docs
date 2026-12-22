@@ -1,0 +1,93 @@
+---
+title: "Databases"
+description: "Create a PostgreSQL, Redis or Valkey database, connect it to your app, browse its data and run queries."
+icon: "database"
+---
+
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="databases" />
+
+Databases run beside your apps. Only your apps on Symplax can reach one, until you choose to let
+outside apps connect.
+
+| Type | Version | Good for |
+| --- | --- | --- |
+| PostgreSQL | 15 | A SQL database, right for most apps. |
+| Redis | 7 | A fast cache, also used for queues. |
+| Valkey | 8 | An open source alternative to Redis. |
+
+## Create a database
+
+<Steps>
+  <Step title="Start a new database">
+    Go to **Databases** and click **New database**.
+  </Step>
+  <Step title="Choose it">
+    Type a **Database name** and pick the **Engine**.
+  </Step>
+  <Step title="Connect an app">
+    Optionally pick an app under **Connect to app**. Its address is added to the app as a variable once
+    the database is running, and the app picks it up on its next deploy.
+  </Step>
+  <Step title="Create">
+    Click **Create database**.
+  </Step>
+</Steps>
+
+## Connect it to an app
+
+Connecting a database adds its address to the app:
+
+| Database | Variable |
+| --- | --- |
+| PostgreSQL | `DATABASE_URL` |
+| Redis or Valkey | `REDIS_URL` |
+
+You can connect from three places: **Connect to app** when you create the database, the **Database**
+field when you create an app, or **Connect Database** in an app's **Variables** tab.
+
+## The database page
+
+Click a database to open it.
+
+- **Overview**: its address, how it is doing, its last backup and the apps connected to it.
+- **Data**: browse tables and rows, or keys for Redis and Valkey, and make a new table in PostgreSQL.
+- **Console**: run SQL against PostgreSQL, or commands against Redis and Valkey.
+- **Logs**: what the database printed.
+- **Backups**: daily copies and your own. See [Database backups](/symplax-apps/database-backups).
+- **Settings**: rename it, reset its password, stop or start it, or delete it.
+
+## Bring your data in
+
+To copy data from a database you already have elsewhere, click **Import data** at the top of the
+database page and paste the old database's address. Symplax checks it, shows you what it will copy,
+then copies it into this database.
+
+## Connect from outside Symplax
+
+For an app hosted elsewhere, such as on Vercel, open the database's **Overview** and turn on
+**Connect from outside Symplax**. The database then gets an outside address that is always encrypted:
+PostgreSQL addresses end in `?sslmode=require`, and Redis and Valkey addresses start with `rediss://`.
+
+<Warning>
+  Anyone with the address and password can reach the database from the internet. Keep them private, and
+  turn the switch off when you no longer need it. If the password may have leaked, reset it in **Settings**.
+</Warning>
+
+## Limits
+
+| | Free | Starter | Developer | Company |
+| --- | --- | --- | --- | --- |
+| Databases | 1 | 1 | 3 | 10 |
+| Storage for each database | 1 GB | 2 GB | 5 GB | 5 GB |
+| Memory for each database | 128 MB | 128 MB | 256 MB | 512 MB |
+
+A PostgreSQL database that fills its storage becomes read only: your apps can still read from it, but
+not write. Writes come back on their own once it is under the limit again, for example after you
+move to a plan with more storage.
+
+## Stop or delete a database
+
+In **Settings**, **Stop database** keeps your data, but apps cannot connect while it is stopped.
+**Delete this database** deletes its data and its backups. This cannot be undone.
