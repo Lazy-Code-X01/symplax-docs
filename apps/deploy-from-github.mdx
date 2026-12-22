@@ -4,7 +4,9 @@ description: "Connect a GitHub repository, pick a branch and server, and Symplax
 icon: "github"
 ---
 
-<img src="/images/buddy-deploying.webp" alt="" width="160" />
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="deploy" />
 
 You point Symplax at a GitHub repository and a server. Symplax builds a Docker image from your code on its own build machines, ships the image to your server, health checks it, and only then sends traffic to it. Your server never compiles anything.
 

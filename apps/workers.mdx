@@ -3,7 +3,9 @@ title: "Workers"
 description: "Keep queue workers and other always-on processes running beside your app, from the same code and variables."
 ---
 
-<img src="/images/buddy-workers.webp" alt="" width="160" />
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="workers" />
 
 A worker is a process that keeps running beside your app: a Laravel queue worker, Horizon, Sidekiq, Celery, or a Node script that consumes a queue. It runs from your app's code, with its environment variables and volumes, in its own container.
 

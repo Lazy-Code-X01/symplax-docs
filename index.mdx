@@ -6,36 +6,93 @@ icon: "house"
 mode: "wide"
 ---
 
-<div className="flex flex-col items-center text-center gap-4 py-8">
-  <img src="/images/buddy-rocket-server.webp" alt="Buddy, the Symplax mascot, launching a server" width="200" />
-  <h1 className="text-4xl font-bold tracking-tight">Ship to your own server</h1>
-  <p className="max-w-2xl text-lg text-gray-600 dark:text-gray-400">
-    Symplax takes your code from GitHub to a live URL on a server you own. Connect any VPS, or let
-    Symplax set one up, and get deploys, databases, domains, monitoring and backups from one dashboard.
-  </p>
+import { DrawingCard } from '/snippets/drawing.jsx';
+
+<div className="not-prose grid items-center gap-8 overflow-hidden rounded-3xl border border-zinc-950/10 bg-zinc-50 px-8 py-10 dark:border-white/10 dark:bg-white/[0.03] md:grid-cols-[1.1fr_1fr] md:px-12 md:py-14">
+  <div>
+    <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white md:text-5xl" style={{ textWrap: 'balance' }}>
+      Ship to your own server.
+    </h1>
+    <p className="mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      From a GitHub repository to a live address with HTTPS, on a server you own. Deploys, databases,
+      domains, monitoring and backups, from one dashboard.
+    </p>
+    <div className="mt-7 flex flex-wrap gap-3">
+      <a href="/quickstart" className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+        Deploy your first app
+      </a>
+      <a href="/cli/mcp" className="rounded-full border border-zinc-950/15 px-5 py-2.5 text-sm font-medium text-zinc-950 hover:border-zinc-950/40 dark:border-white/15 dark:text-white dark:hover:border-white/40">
+        Connect your AI assistant
+      </a>
+    </div>
+  </div>
+  <div className="flex justify-center md:justify-end">
+    <img src="/images/drawings/town-light.svg" alt="" width={400} className="block dark:hidden" noZoom />
+    <img src="/images/drawings/town-dark.svg" alt="" width={400} className="hidden dark:block" noZoom />
+  </div>
 </div>
 
-<CardGroup cols={3}>
-  <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Connect a server and deploy your first app in about ten minutes.
-  </Card>
-  <Card title="Deploy from GitHub" icon="github" href="/apps/deploy-from-github">
-    Push to a branch, get a live URL with HTTPS.
+Symplax takes your code from GitHub to a live address on a server you own. Connect any VPS, or let
+Symplax set one up and pay by the hour. Every app gets a free `symplax.app` address with HTTPS, and a
+database, a custom domain, cron jobs or backups are each a few clicks away.
+
+## Start here
+
+<div className="not-prose grid gap-4 sm:grid-cols-3">
+  <DrawingCard name="connect-server" title="Connect a server" href="/servers/connect">
+    Bring a VPS from any provider with its SSH login, or buy one in Symplax.
+  </DrawingCard>
+  <DrawingCard name="deploy" title="Deploy your first app" href="/quickstart">
+    Pick a repository and go live in minutes, with HTTPS and an address.
+  </DrawingCard>
+  <DrawingCard name="catalog" title="Move to Symplax" href="/import/railway">
+    Bring a project over from Railway, Vercel or DigitalOcean.
+  </DrawingCard>
+</div>
+
+## Run your app
+
+<CardGroup cols={4}>
+  <Card title="Deploys" icon="rocket" href="/apps/deploy-from-github">
+    From GitHub or a Docker image.
   </Card>
   <Card title="Databases" icon="database" href="/databases/overview">
-    PostgreSQL, MySQL, MongoDB, Redis and more, next to your app.
+    PostgreSQL, MySQL, MongoDB, Redis and more.
   </Card>
-  <Card title="Move to Symplax" icon="truck-fast" href="/import/railway">
-    Bring a project over from Railway, Vercel or DigitalOcean.
+  <Card title="Domains" icon="globe" href="/apps/domains">
+    Your own domain, with HTTPS.
+  </Card>
+  <Card title="Variables" icon="key" href="/apps/environment-variables">
+    Secrets, encrypted and masked.
+  </Card>
+  <Card title="Monitoring" icon="chart-line" href="/servers/monitoring">
+    Live CPU, memory and disk.
+  </Card>
+  <Card title="Backups" icon="box-archive" href="/databases/backups">
+    On a schedule, restored in one click.
+  </Card>
+  <Card title="Cron jobs" icon="clock" href="/apps/cron-jobs">
+    Commands on a schedule.
+  </Card>
+  <Card title="Teams" icon="users" href="/teams/roles">
+    Roles for who sees what.
+  </Card>
+</CardGroup>
+
+## Build on Symplax
+
+<CardGroup cols={4}>
+  <Card title="MCP" icon="robot" href="/cli/mcp">
+    Let Claude Code, Cursor or Codex deploy for you.
   </Card>
   <Card title="CLI" icon="terminal" href="/cli/overview">
-    Deploy, read logs and roll back from your terminal or CI.
+    Deploy, read logs and roll back from your terminal.
   </Card>
   <Card title="API" icon="code" href="/api/keys">
-    Scoped API keys for scripts and AI assistants.
+    Scoped keys for scripts and CI.
   </Card>
   <Card title="Self-hosting" icon="server" href="/selfhost/overview">
-    Run Symplax itself on your own server, with every feature unlocked.
+    Run Symplax itself on your own server.
   </Card>
 </CardGroup>
 

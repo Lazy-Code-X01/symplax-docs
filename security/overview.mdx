@@ -1,0 +1,53 @@
+---
+title: "Security"
+description: "How Symplax keeps your servers, secrets, databases and account safe, and how to report a security issue."
+icon: "shield-check"
+---
+
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="ssh-key" />
+
+This page sums up the controls that protect what you run with Symplax, and the ones you control yourself. Each section links to the page with the details.
+
+## Your servers are locked down
+
+- **A firewall from the first connection.** When you connect or buy a server, Symplax turns on its firewall. Only SSH, web traffic on ports 80 and 443, and ports that were already publicly in use stay open. See [Firewall](/security/firewall).
+- **Brute-force protection.** Setup installs Fail2Ban, which blocks addresses that keep failing to log in over SSH.
+- **No new ports for apps.** Apps are reached through nginx on ports 80 and 443. Deploying an app never opens another port.
+- **Builds happen elsewhere.** Your code is built on Symplax's build machines, not on your server, and only the finished image is shipped to it.
+
+## Your secrets stay secret
+
+- **Encrypted when stored.** Environment variable values are encrypted with AES-256-GCM before they are stored, and decrypted only when they are sent to a build or to your server, or shown to someone allowed to see them. See [Environment variables](/apps/environment-variables).
+- **Masked for developers.** Developers see every variable name with its value masked, and reveal one value at a time.
+- **Every reveal is recorded.** A reveal is written to the audit log, with who revealed which variable in which app, before the value is returned. The value itself is never logged. If the record cannot be written, the reveal is refused.
+
+## Your databases stay private
+
+- **Closed by default.** A database is reachable only from apps on the same server until you turn on [public access](/databases/public-access).
+- **Public access you control.** When you open it, choose how long it stays open and limit it to a list of allowed IP addresses.
+- **SSL for PostgreSQL, MySQL and MariaDB.** Connections can use SSL. See [Databases](/databases/overview).
+- **Backups you can restore.** Back up on a schedule or on demand, and restore any copy in one click. See [Backups](/databases/backups).
+
+## You control who has access
+
+- **Team roles.** Owner, Admin, Developer and Viewer. Each sees only what its role allows. See [Roles](/teams/roles).
+- **Scoped, expiring API keys.** Give a key only the scopes it needs, and an expiry of 30, 90 or 365 days. A key without `secrets:read` never sees a secret. See [API keys](/api/keys).
+- **Sign-in limits.** Repeated failed sign-ins from one address are slowed down, and password resets and sign-in codes are limited to a few an hour.
+
+## Everything is logged
+
+The activity log records every deploy, rollback, backup and restart, with who did it, on which server, and when. Secret reveals are recorded in the audit log, as above.
+
+## Run it yourself
+
+If your data must never leave your own machines, [self-host Symplax](/selfhost/overview). The whole platform, including the dashboard and the build step, then runs on a server you control.
+
+## Report a security issue
+
+Email [hello@symplax.com](mailto:hello@symplax.com) with the subject **Security**. Include what you found, how to reproduce it, and how to reach you. We confirm we have received it and keep you updated until it is fixed.
+
+<Warning>
+Please don't test against other people's apps, servers or data, run denial-of-service tests, or access more data than you need to show the issue.
+</Warning>

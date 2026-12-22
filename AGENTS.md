@@ -29,8 +29,22 @@ are in Nigeria and across Africa. They are smart and busy: get to the point.
 ## Components
 
 Use Mintlify's built-ins where they help the reader: `<Steps>`, `<Card>`/`<CardGroup>`,
-`<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Tip>`, `<Note>`, `<Warning>`, `<Info>`. Images live in
-`/images`; the Buddy mascot poses there are the house illustrations.
+`<Tabs>`, `<CodeGroup>`, `<Accordion>`, `<Tip>`, `<Note>`, `<Warning>`, `<Info>`.
+
+## Drawings
+
+The house illustrations are pen drawings in `/images/drawings`, in the same hand as the drawings in the
+Symplax dashboard. Each comes in two inks, `<name>-light.svg` and `<name>-dark.svg`. Put one on a page with
+the `Drawing` snippet, which shows the right ink for the theme:
+
+```mdx
+import { Drawing } from '/snippets/drawing.jsx';
+
+<Drawing name="databases" />
+```
+
+To add or change a drawing, edit `scripts/drawings.mjs` and run `node scripts/drawings.mjs`. Don't use the old
+Buddy mascot images.
 
 ## Frontmatter
 

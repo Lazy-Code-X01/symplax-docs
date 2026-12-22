@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "aspen",
   "name": "Symplax",
   "description": "Deploy apps, databases and servers on your own VPS, with a Vercel-like experience. Guides, CLI and API reference.",
   "colors": {
@@ -29,7 +29,8 @@
             "pages": [
               "index",
               "quickstart"
-            ]
+            ],
+            "icon": "rocket"
           },
           {
             "group": "Servers",
@@ -38,7 +39,8 @@
               "servers/buy-a-server",
               "servers/monitoring",
               "servers/console"
-            ]
+            ],
+            "icon": "server"
           },
           {
             "group": "Apps",
@@ -55,7 +57,8 @@
               "apps/cron-jobs",
               "apps/uptime-monitoring",
               "apps/one-click-apps"
-            ]
+            ],
+            "icon": "layer-group"
           },
           {
             "group": "Databases",
@@ -65,7 +68,8 @@
               "databases/import-data",
               "databases/backups",
               "databases/public-access"
-            ]
+            ],
+            "icon": "database"
           },
           {
             "group": "Move to Symplax",
@@ -73,22 +77,26 @@
               "import/railway",
               "import/digitalocean",
               "import/vercel"
-            ]
+            ],
+            "icon": "truck-fast"
           },
           {
             "group": "Teams and security",
             "pages": [
+              "security/overview",
               "teams/roles",
               "security/ssh-keys",
               "security/firewall"
-            ]
+            ],
+            "icon": "shield-halved"
           },
           {
             "group": "Billing",
             "pages": [
               "billing/plans",
               "billing/wallet"
-            ]
+            ],
+            "icon": "wallet"
           }
         ]
       },
@@ -103,7 +111,8 @@
               "selfhost/configure",
               "selfhost/updates",
               "selfhost/backup-and-restore"
-            ]
+            ],
+            "icon": "house-laptop"
           }
         ]
       },
@@ -116,7 +125,8 @@
               "cli/overview",
               "cli/mcp",
               "cli/ci"
-            ]
+            ],
+            "icon": "terminal"
           },
           {
             "group": "API",
@@ -124,7 +134,8 @@
               "api/keys",
               "api/endpoints",
               "api/errors"
-            ]
+            ],
+            "icon": "code"
           }
         ]
       }
@@ -161,6 +172,15 @@
     "socials": {
       "x": "https://x.com/symplaxhq",
       "website": "https://symplax.com"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Geist",
+      "weight": 600
+    },
+    "body": {
+      "family": "Inter"
     }
   }
 }
