@@ -209,6 +209,16 @@
     }
   },
   "footer": {
+    "links": [
+      {
+        "header": "Symplax",
+        "items": [
+          { "label": "Acceptable use", "href": "https://symplax.com/abuse" },
+          { "label": "Terms of Service", "href": "https://symplax.com/terms" },
+          { "label": "Privacy Policy", "href": "https://symplax.com/privacy" }
+        ]
+      }
+    ],
     "socials": {
       "x": "https://x.com/symplaxhq",
       "website": "https://symplax.com"
