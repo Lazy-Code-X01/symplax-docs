@@ -222,5 +222,10 @@
     "body": {
       "family": "Inter"
     }
+  },
+  "seo": {
+    "metatags": {
+      "google-site-verification": "0WI4DlLGZKZZg9wiHXmnsd0UkeKChYy4NNN8BP_Gk3E"
+    }
   }
 }
