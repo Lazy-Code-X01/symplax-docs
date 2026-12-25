@@ -27,6 +27,11 @@ Domains and deploying on push are on this tab too: see [Domains](/symplax-apps/d
 Symplax picks the port in this order: a `PORT` variable if you set one, the `EXPOSE` line in the
 `Dockerfile`, the **Port** here, then `3000`. Your app must listen on `0.0.0.0`, not `localhost`.
 
+## Build cache
+
+**Clear build cache** makes your next deploy start clean. Your live app is not touched. See
+[What is kept between builds](/symplax-apps/deploys#what-is-kept-between-builds).
+
 ## Release command
 
 Runs before each new version goes live, such as `npx prisma migrate deploy` to update your database.

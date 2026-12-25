@@ -53,6 +53,39 @@ Node 20 if you name none. It installs with npm, Yarn or pnpm, depending on which
   [Settings](/symplax-apps/settings). With your own `Dockerfile`, edit the file instead.
 </Tip>
 
+## What is kept between builds
+
+Node.js apps and static frontends that Symplax builds without a `Dockerfile` keep a build cache, so
+the next build is faster. It holds the packages npm, Yarn or pnpm downloaded, and what Next.js and Vite
+keep for themselves. Only your app can read it, and it is never part of your app's image.
+
+Your own build scripts can use it too. The variable `SYMPLAX_BUILD_CACHE` holds the path of a folder that is
+still there on the next build. Put slow results in it, and skip the work when they are already there:
+
+```js build.js
+const fs = require('fs');
+const path = require('path');
+
+const cache = process.env.SYMPLAX_BUILD_CACHE; // not set on your own computer
+const kept = cache && path.join(cache, 'hero.webp');
+
+fs.mkdirSync('public', { recursive: true });
+if (kept && fs.existsSync(kept)) {
+  fs.copyFileSync(kept, 'public/hero.webp');
+} else {
+  renderHero('public/hero.webp'); // the slow part
+  if (kept) fs.copyFileSync('public/hero.webp', kept);
+}
+```
+
+Name kept files after what they were made from, such as a hash of the source, so a changed source is
+made again. Always be ready for an empty folder:
+
+- When your lockfile changes, everything but the downloaded packages is cleared.
+- **Clear build cache** in **Settings** clears all of it.
+- A cache that grows past 2 GB, or past your plan's disk limit if that is smaller, is cleared. The build still passes.
+- An app that has not been built for a week may start clean.
+
 ## Repositories with several apps
 
 If the repository holds several apps, Symplax lists the folders it can deploy when you import it.
