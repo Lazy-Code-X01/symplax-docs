@@ -7,6 +7,10 @@ icon: "hammer"
 Each deploy builds your code into an image, starts it, checks that it answers, and only then sends
 visitors to it. Until the new version is ready, the old one keeps serving.
 
+Both run side by side for a moment, inside your plan's memory. If your apps are using nearly all of it,
+there is no room for two. Symplax then stops the old version first, so your app is down for a few
+seconds, and the deploy log says so. If the new version does not start, the old one comes back.
+
 ## Deploy on every push
 
 A new app deploys every push to its branch. To change the branch or stop deploying on push, open the
@@ -112,4 +116,4 @@ queue does not count. Failed builds do.
 Open the app's **Logs** tab and switch to **Deploy**. The last lines usually say what went wrong.
 Click **Ask Buddy** and Buddy reads the log and explains the problem and the fix in plain words.
 
-The version that was live before keeps serving while you fix it.
+The version that was live before serves your visitors while you fix it.
