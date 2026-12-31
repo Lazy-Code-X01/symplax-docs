@@ -22,7 +22,8 @@ why a deploy failed, or a new database. You sign in with your own account and ch
         If it asks for a sign-in method, choose **OAuth**. Leave a client ID or secret empty.
       </Tab>
       <Tab title="ChatGPT">
-        In ChatGPT's settings, add a custom connector with this address, and choose **OAuth**:
+        In ChatGPT, open **Plugins** and add a custom one with this address. If it asks for a sign-in method,
+        choose **OAuth**:
 
         ```text
         https://api.symplax.com/mcp
@@ -80,7 +81,7 @@ To change the level, disconnect the app and connect it again.
 
 ## What it cannot do
 
-- Read your hidden variables or database passwords. They are cut out of logs too.
+- Read your hidden variables or database passwords. Known secrets are cut out of logs too.
 - Delete or restart anything, or change an app's settings, variables or domains.
 - Go past your plan's limits.
 
@@ -108,6 +109,10 @@ Resetting your password disconnects all of them.
   </Accordion>
   <Accordion title="It says you did not allow something">
     You picked a lower level when you connected. Disconnect it, connect again and pick a higher one.
+  </Accordion>
+  <Accordion title="A button on a Symplax screen does nothing, or the screen looks old">
+    Your AI app may be keeping an older copy of our screens. In Claude, disconnect Symplax and connect it again.
+    In ChatGPT, open Symplax under **Plugins** and click **Refresh**. Then start a new chat.
   </Accordion>
   <Accordion title="It asks you to connect again">
     The connection was ended in **Settings**, by a password reset, or by not being used for 90 days.
