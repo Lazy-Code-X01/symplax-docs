@@ -42,7 +42,8 @@
               "symplax-apps/domains",
               "symplax-apps/logs-and-monitoring",
               "symplax-apps/history-and-rollbacks",
-              "symplax-apps/settings"
+              "symplax-apps/settings",
+              "symplax-apps/ai-apps"
             ]
           },
           {

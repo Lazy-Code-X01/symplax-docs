@@ -1,0 +1,125 @@
+---
+title: "Connect Claude or ChatGPT"
+description: "Connect Claude, ChatGPT or another AI app to Symplax Apps, then ask it to check, deploy or create your apps and databases."
+icon: "plug"
+---
+
+Connect an AI app to your Symplax account and ask for things in plain words: whether an app is live,
+why a deploy failed, or a new database. You sign in with your own account and choose what it may do.
+
+## Connect it
+
+<Steps>
+  <Step title="Add Symplax to your AI app">
+    <Tabs>
+      <Tab title="Claude">
+        In Claude's settings, open **Connectors** and add a custom connector with this address:
+
+        ```text
+        https://api.symplax.com/mcp
+        ```
+
+        If it asks for a sign-in method, choose **OAuth**. Leave a client ID or secret empty.
+      </Tab>
+      <Tab title="ChatGPT">
+        In ChatGPT's settings, add a custom connector with this address, and choose **OAuth**:
+
+        ```text
+        https://api.symplax.com/mcp
+        ```
+      </Tab>
+      <Tab title="Claude Code">
+        ```bash
+        claude mcp add --transport http symplax-apps https://api.symplax.com/mcp
+        claude mcp login symplax-apps
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Press Connect and sign in">
+    Symplax opens in your browser and shows which app is asking, and which account it will use.
+  </Step>
+  <Step title="Choose what it may do">
+    Pick a level, then click **Approve**. You are sent back to your AI app, connected.
+  </Step>
+</Steps>
+
+<Warning>
+  Only approve a request you started yourself. If the page says we can't check the app, or shows an
+  address you don't know, click **Cancel**.
+</Warning>
+
+## What each level allows
+
+| Level | What it can do |
+| --- | --- |
+| **Read only** | See your apps, databases, deploys and logs |
+| **Deploy** | The same, and deploy your apps |
+| **Create and deploy** | The same, and create apps and databases, within your plan |
+
+To change the level, disconnect the app and connect it again.
+
+## Things to ask
+
+- "List my Symplax apps and databases."
+- "Is shop live? If the last deploy failed, tell me why."
+- "Show me the last 100 log lines of shop and explain any errors."
+- "Deploy shop and tell me when it is live."
+- "Create a Postgres database called orders, then an app called orders-api from my-name/orders-api linked to it."
+
+## The tools it gets
+
+| Tool | What it does | Level |
+| --- | --- | --- |
+| `list_apps` | Your apps with their status, address and branch, and your databases | Read only |
+| `get_app_status` | Whether an app is live, and how its latest deploy went or why it failed | Read only |
+| `read_logs` | What an app printed, or its latest build log | Read only |
+| `deploy_app` | Build and deploy the latest commit of the app's branch | Deploy |
+| `create_app` | Create an app from a GitHub repository and start its first deploy | Create and deploy |
+| `create_database` | Create a Postgres, Redis or Valkey database | Create and deploy |
+
+## What it cannot do
+
+- Read your hidden variables or database passwords. They are cut out of logs too.
+- Delete or restart anything, or change an app's settings, variables or domains.
+- Go past your plan's limits.
+
+A connection can make 60 calls a minute. An account can start 10 deploys and create 5 apps and
+databases an hour this way.
+
+## Disconnect it
+
+Open **Settings**, then **API keys**. Your AI apps are under **Connected apps**, with their level and when
+each was last used. Click **Disconnect** and it stops working straight away.
+
+Resetting your password disconnects all of them.
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="Connecting AI apps is not switched on for this account yet">
+    We are opening this to accounts in steps, and yours is not included yet.
+  </Accordion>
+  <Accordion title="This request is over">
+    An approval page lasts 10 minutes and works once. Go back to your AI app and press **Connect** again.
+  </Accordion>
+  <Accordion title="This app can't be connected">
+    What the app sent us was not in order. Remove Symplax from it, add it again, and press **Connect**.
+  </Accordion>
+  <Accordion title="It says you did not allow something">
+    You picked a lower level when you connected. Disconnect it, connect again and pick a higher one.
+  </Accordion>
+  <Accordion title="It asks you to connect again">
+    The connection was ended in **Settings**, by a password reset, or by not being used for 90 days.
+  </Accordion>
+  <Accordion title="It cannot create an app from a repository">
+    Check that GitHub is connected to your Symplax account and that Symplax can see the repository.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  In CI, or where you can't sign in through a browser, use an API key instead. Create one in
+  **Settings**, **API keys**, and send it to the same address as `Authorization: Bearer <key>`.
+</Note>
+
+Still stuck? Email [support@symplax.com](mailto:support@symplax.com).
